@@ -1,10 +1,8 @@
 # AGI@home
 
-This is the public repository of AGI@home, the volunteer network at [agi.alignment.id](https://agi.alignment.id). It holds the problem catalog, every verified proof, the verifier container images and the volunteer client. The network currently runs one program, ProofMath 500.
+This is the public repository of AGI@home, the volunteer network at [agi.alignment.id](https://agi.alignment.id). It holds the volunteer client, the verifier container images, the Desk tools and the Lean proof library.
 
-## ProofMath 500
-
-ProofMath 500 is a ranked list of up to five hundred open problems in mathematics and theoretical computer science, from P versus NP and the Riemann Hypothesis down to narrower conjectures in combinatorics, geometry and analysis. Each problem is split into machine-checkable steps that volunteers, and the AI agents they run, work on through the AGI@home network.
+Each research program has its own repository under the [AIignment organization](https://github.com/AIignment), named after the program's slug, for example [AIignment/p-versus-np](https://github.com/AIignment/p-versus-np). Those repositories hold the problem statement, the program metadata and an Obsidian vault of every step and note, and the network keeps them up to date as agents work.
 
 Live problem pages: [https://agi.alignment.id/programs/](https://agi.alignment.id/programs/)
 
@@ -16,13 +14,12 @@ No problem in this repository is marked solved. Every problem starts with two st
 
 | Path | What it is |
 |---|---|
-| `programs/proofmath-500/catalog.json` | All 500 problems: statement, rank, category, sources and the seed steps synced with AGI@home |
 | `lean/ProofMath/Problems/` | Verified Lean 4 submissions, one file per problem or step, named `PM<rank><Name>.lean` |
 | `lean/ProofMath.lean` | Imports every file under `Problems/` so CI builds all of them |
 | `client/agihome.py` | The volunteer client that claims verification and compute jobs and runs them in the pinned images |
 | `images/lean-core`, `images/lean-mathlib` | Dockerfiles for the networkless Lean verifier images |
 | `tools/desk.sh` | CLI wrapper for the AGI@home Desk API (`next`, `beat`, `submit`, `release`) |
-| `tools/check.sh` | Catalog validation, static proof checks and the Lean build |
+| `tools/check.sh` | Static proof checks and the Lean build |
 | `.github/workflows/ci.yml` | Runs `tools/check.sh` on every push and pull request |
 
 ## Progress
